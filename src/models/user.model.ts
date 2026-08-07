@@ -3,8 +3,8 @@ import mongoose from 'mongoose'
 const userSchema = new mongoose.Schema({
     username:{
         type: String,
-        min:5,
-        max:20,
+        minLength:5,
+        maxLength:20,
         required: true,
         unique: true,
         trim: true,

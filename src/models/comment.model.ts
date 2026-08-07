@@ -1,5 +1,4 @@
 import mongoose from 'mongoose'
-import User from './user.model'
 
 
 const commentSchema = new mongoose.Schema({
@@ -7,15 +6,22 @@ const commentSchema = new mongoose.Schema({
         type:String,
         min:1,
         max:500,
+        required:true
+    },
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
+        required:true
     },
     likes:{
         type:Number,
         default:0,
-
+        required:true
     },
     post:{
         type:mongoose.Schema.Types.ObjectId,
-        ref:User
+        ref:"Post",
+        required:true
     },
 
 })

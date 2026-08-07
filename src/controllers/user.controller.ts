@@ -1,37 +1,35 @@
-import { createUserService, findUserByIdService, getAllUsersService } from "../service/user.service";
-import { Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
+import { createUserService, findUserByIdService, getAllUsersService } from "../service/user.service.js";
+import { sendSuccessResponse } from "../utils/responseBody.js";
+import { NotFoundError } from "../utils/appError.js";
 
-export async function createUser(req: Request, res: Response) {
+export async function createUser(req: Request, res: Response, next: NextFunction) {
     try {
         const newUser = await createUserService(req.body);
-        res.status(201).json(newUser);
-    } catch (error: any) {
-        console.log(error);
-        if (error.code === 11000) {
-            const field = Object.keys(error.keyPattern || {})[0] || 'field';
-            return res.status(409).json({ message: `A user with this ${field} already exists` });
-        }
-        res.status(500).json({ message:"Internal server error" });
+        return sendSuccessResponse(res, newUser, "User created successfully", 201);
+    } catch (error) {
+        next(error);
     }
 }
 
-export async function getAllUsers(_req:Request,res:Response){
+export async function getAllUsers(_req: Request, res: Response, next: NextFunction) {
     try {
         const users = await getAllUsersService();
-        return res.status(200).json(users);
+        return sendSuccessResponse(res, users, "Users fetched successfully", 200);
     } catch (error) {
-        console.log(error);
-        res.status(500).json({message:"Internal server error"});
+        next(error);
     }
 }
 
-export async function getUserById(req:Request,res:Response){
+export async function getUserById(req: Request, res: Response, next: NextFunction) {
     try {
         const id = req.params.id as string;
         const user = await findUserByIdService(id);
-        return res.status(200).json(user);
+        if (!user) {
+            throw new NotFoundError(`User with id ${id} not found`);
+        }
+        return sendSuccessResponse(res, user, "User fetched successfully", 200);
     } catch (error) {
-        console.log(error);
-        res.status(500).json({message:"Internal server error"});
+        next(error);
     }
 }
