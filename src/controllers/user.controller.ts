@@ -11,7 +11,7 @@ export async function createUser(req: Request, res: Response) {
             const field = Object.keys(error.keyPattern || {})[0] || 'field';
             return res.status(409).json({ message: `A user with this ${field} already exists` });
         }
-        res.status(500).json({ message: error.message || "Internal server error" });
+        res.status(500).json({ message:"Internal server error" });
     }
 }
 

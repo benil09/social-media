@@ -17,7 +17,7 @@ app.get('/ping', (_req: Request, res: Response) => {
 
 app.use("/api/users",userRouter)
 
-app.listen(PORT, () => {
+app.listen(PORT,async () => {
     console.log(`Server started on port ${PORT}`);
-    connectDB();
+    await connectDB();
 });

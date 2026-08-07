@@ -7,7 +7,7 @@ export async function findUserByIdRepo(id:string){
     return user;
 }
 
-export async function getAllUsers(){
+export async function getAllUsersRepo(){
     const users = await User.find();
     return users;
 }

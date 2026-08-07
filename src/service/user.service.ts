@@ -1,18 +1,14 @@
 import { CreateUserDto } from "../dtos/user.dto";
-import { createUserRepo ,getAllUsers , findUserByIdRepo } from "../repository/user.repository";
+import { createUserRepo ,getAllUsersRepo , findUserByIdRepo } from "../repository/user.repository";
 
 export async function createUserService(userDto:CreateUserDto){
-    try {
-        const user = await createUserRepo(userDto);
-        return user;        
-    } catch (error) {
-        throw error;
-    }
+    const user = await createUserRepo(userDto);
+    return user;
 }
 
 export async function getAllUsersService(){
     try {
-        const users = await getAllUsers();
+        const users = await getAllUsersRepo();
         return users;
     } catch (error) {
         throw error;
